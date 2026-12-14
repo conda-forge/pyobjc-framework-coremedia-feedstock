@@ -30,12 +30,12 @@ requirements:
     - setuptools
     - wheel
   run:
-    # upstream metadata only requires >=12.0; the <13 cap guards against
-    # mixing pyobjc major versions, which are released and ABI-matched in
-    # lockstep
+    # upstream metadata only sets a lower bound; the next-major cap guards
+    # against mixing pyobjc major versions, which are released and
+    # ABI-matched in lockstep
     - python
-    - pyobjc-core >=${{ version }},<13
-    - pyobjc-framework-cocoa >=${{ version }},<13
+    - pyobjc-core >=${{ version }},<${{ (version | split('.'))[0] | int + 1 }}
+    - pyobjc-framework-cocoa >=${{ version }},<${{ (version | split('.'))[0] | int + 1 }}
 
 tests:
   - python:
