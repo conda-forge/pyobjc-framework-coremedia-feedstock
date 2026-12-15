@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "12.2.2"
+  version: "13.1"
 
 package:
   name: pyobjc-framework-coremedia
@@ -9,10 +9,10 @@ package:
 
 source:
   url: https://pypi.org/packages/source/p/pyobjc-framework-CoreMedia/pyobjc_framework_coremedia-${{ version }}.tar.gz
-  sha256: fe9f972438674893e941e9db5b62f8ba99a33f94a7f1c2ce49b14416f154cd10
+  sha256: bdfe430324b55c2e99455847261836d9e5086e42156530c0b1bb5009ea83fb08
 
 build:
-  number: 2
+  number: 0
   skip: not osx
   script:
     content:
@@ -30,12 +30,12 @@ requirements:
     - setuptools
     - wheel
   run:
-    # upstream metadata only requires >=12.0; the <13 cap guards against
-    # mixing pyobjc major versions, which are released and ABI-matched in
-    # lockstep
+    # upstream metadata only sets a lower bound; the next-major cap guards
+    # against mixing pyobjc major versions, which are released and
+    # ABI-matched in lockstep
     - python
-    - pyobjc-core >=${{ version }},<13
-    - pyobjc-framework-cocoa >=${{ version }},<13
+    - pyobjc-core >=${{ version }},<${{ (version | split('.'))[0] | int + 1 }}
+    - pyobjc-framework-cocoa >=${{ version }},<${{ (version | split('.'))[0] | int + 1 }}
 
 tests:
   - python:
